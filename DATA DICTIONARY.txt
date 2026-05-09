@@ -1,0 +1,103 @@
+DATA DICTIONARY
+
+--------------------------------------------------
+1. PROPERTY DATASET (property_master_clean.csv)
+--------------------------------------------------
+
+state → State code (NSW, VIC, WA)
+
+suburb → Suburb name
+
+postcode → Postal code
+
+price → Property sale price (AUD)
+
+sold_date → Date of sale
+
+sold_year → Year of sale
+
+sold_month → Month name of sale
+
+property_type → Type (House, Apartment, etc.)
+
+source_file → Original dataset source
+
+
+FEATURES:
+
+price_log → Log-transformed price
+
+price_segment → Price category (LOW, MID, HIGH)
+
+
+--------------------------------------------------
+2. RENTAL DATASET (rental_clean.csv)
+--------------------------------------------------
+
+state → State code
+
+suburb → Suburb name
+
+postcode → Postal code
+
+rent_weekly → Weekly rent (AUD)
+
+property_type → Type of rental property
+
+bedrooms → Number of bedrooms
+
+bathrooms → Number of bathrooms
+
+parking → Number of parking spaces
+
+latitude → Location coordinate
+
+longitude → Location coordinate
+
+
+FEATURES:
+
+annual_rent → rent_weekly * 52
+
+rent_segment → LOW / MID / HIGH rent category
+
+
+--------------------------------------------------
+3. INCOME DATASET (income_clean.csv)
+--------------------------------------------------
+
+region_code → ABS region code
+
+region_name → Region or area name
+
+state → State code
+
+year → Year of data
+
+income_earners_count → Number of income earners
+
+median_age → Median age of earners
+
+total_income_million → Total income (millions AUD)
+
+median_income → Median income
+
+mean_income → Mean income
+
+main_income_source_pct → % of people whose main income is employment
+
+
+FEATURES:
+
+income_log → Log-transformed median income
+
+income_segment → LOW / MID / HIGH income category
+
+
+--------------------------------------------------
+
+NOTE:
+
+- All datasets are cleaned and standardised
+- Features are added for modeling and analysis
+- Data is consistent across states for integration

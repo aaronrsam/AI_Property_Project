@@ -1,0 +1,189 @@
+
+================================================================================
+PROPERTY DATASET SUMMARY
+================================================================================
+
+Shape: (3425239, 11)
+
+Columns:
+- state
+- suburb
+- postcode
+- price
+- sold_date
+- sold_year
+- sold_month_name
+- property_type
+- source_file
+- price_log
+- price_segment
+
+Missing values:
+state              0
+suburb             0
+postcode           0
+price              0
+sold_date          0
+sold_year          0
+sold_month_name    0
+property_type      0
+source_file        0
+price_log          0
+price_segment      0
+
+Unique values:
+state                  3
+suburb               768
+postcode             998
+price              71945
+sold_date           8815
+sold_year             25
+sold_month_name       12
+property_type          3
+source_file            5
+price_log          71945
+price_segment          3
+
+Descriptive summary:
+          state     suburb      postcode         price   sold_date     sold_year sold_month_name property_type            source_file     price_log price_segment
+count   3425239    3425239  3.425239e+06  3.425239e+06     3425239  3.425239e+06         3425239       3425239                3425239  3.425239e+06       3425239
+unique        3        768           NaN           NaN        8815           NaN              12             3                      5           NaN             3
+top         NSW  BLACKTOWN           NaN           NaN  2004-05-31           NaN           March         HOUSE  nsw_property_data.csv           NaN           LOW
+freq    3381849     174915           NaN           NaN        2279           NaN          326345       2478611                3326865           NaN       1818059
+mean        NaN        NaN  2.409572e+03  6.867416e+05         NaN  2.012577e+03             NaN           NaN                    NaN  1.308487e+01           NaN
+std         NaN        NaN  4.472374e+02  7.730252e+05         NaN  6.929173e+00             NaN           NaN                    NaN  8.148336e-01           NaN
+min         NaN        NaN  0.000000e+00  5.000000e+04         NaN  2.000000e+03             NaN           NaN                    NaN  1.081980e+01           NaN
+25%         NaN        NaN  2.153000e+03  2.900000e+05         NaN  2.007000e+03             NaN           NaN                    NaN  1.257764e+01           NaN
+50%         NaN        NaN  2.330000e+03  4.750000e+05         NaN  2.013000e+03             NaN           NaN                    NaN  1.307107e+01           NaN
+75%         NaN        NaN  2.565000e+03  7.800000e+05         NaN  2.019000e+03             NaN           NaN                    NaN  1.356705e+01           NaN
+max         NaN        NaN  8.830000e+03  1.000000e+07         NaN  2.024000e+03             NaN           NaN                    NaN  1.611810e+01           NaN
+
+
+================================================================================
+RENTAL DATASET SUMMARY
+================================================================================
+
+Shape: (6332, 13)
+
+Columns:
+- state
+- suburb
+- postcode
+- rent_weekly
+- property_type
+- bedrooms
+- bathrooms
+- parking
+- latitude
+- longitude
+- source_file
+- annual_rent
+- rent_segment
+
+Missing values:
+state            0
+suburb           0
+postcode         0
+rent_weekly      0
+property_type    0
+bedrooms         0
+bathrooms        0
+parking          0
+latitude         0
+longitude        0
+source_file      0
+annual_rent      0
+rent_segment     0
+
+Unique values:
+state               8
+suburb           1997
+postcode         1093
+rent_weekly       253
+property_type       9
+bedrooms           11
+bathrooms           8
+parking            11
+latitude         6155
+longitude        6155
+source_file         1
+annual_rent       253
+rent_segment        3
+
+Descriptive summary:
+       state     suburb     postcode  rent_weekly property_type     bedrooms    bathrooms      parking     latitude    longitude                   source_file    annual_rent rent_segment
+count   6332       6332  6332.000000  6332.000000          6332  6332.000000  6332.000000  6332.000000  6332.000000  6332.000000                          6332    6332.000000         6332
+unique     8       1997          NaN          NaN             9          NaN          NaN          NaN          NaN          NaN                             1            NaN            3
+top      NSW  BLACKTOWN          NaN          NaN         HOUSE          NaN          NaN          NaN          NaN          NaN  australian_rental_market.csv            NaN          MID
+freq    2444         93          NaN          NaN          3803          NaN          NaN          NaN          NaN          NaN                          6332            NaN         3653
+mean     NaN        NaN  3716.180985   736.572647           NaN     2.808433     1.563645     1.744315   -33.349228   143.220942                           NaN   38301.777637          NaN
+std      NaN        NaN  1427.514929   340.651016           NaN     1.084681     0.676261     0.886110     3.770289    12.310248                           NaN   17713.852813          NaN
+min      NaN        NaN   800.000000   100.000000           NaN     1.000000     1.000000     1.000000   -42.901233   114.608100                           NaN    5200.000000          NaN
+25%      NaN        NaN  2613.500000   550.000000           NaN     2.000000     1.000000     1.000000   -35.021130   138.716291                           NaN   28600.000000          NaN
+50%      NaN        NaN  3115.500000   675.000000           NaN     3.000000     1.000000     2.000000   -33.776210   149.137642                           NaN   35100.000000          NaN
+75%      NaN        NaN  5032.000000   810.000000           NaN     4.000000     2.000000     2.000000   -32.043533   151.007349                           NaN   42120.000000          NaN
+max      NaN        NaN  7325.000000  5000.000000           NaN    14.000000    12.000000    14.000000   -12.354202   153.633677                           NaN  260000.000000          NaN
+
+
+================================================================================
+INCOME DATASET SUMMARY
+================================================================================
+
+Shape: (12558, 12)
+
+Columns:
+- region_code
+- region_name
+- state
+- year
+- income_earners_count
+- median_age
+- total_income_million
+- median_income
+- mean_income
+- main_income_source_pct
+- income_log
+- income_segment
+
+Missing values:
+region_code                0
+region_name                0
+state                      0
+year                       0
+income_earners_count       0
+median_age                 0
+total_income_million      14
+median_income              0
+mean_income               12
+main_income_source_pct     1
+income_log                 0
+income_segment             0
+
+Unique values:
+region_code                2527
+region_name                2446
+state                         8
+year                          5
+income_earners_count       8617
+median_age                   40
+total_income_million       7375
+median_income             10215
+mean_income               10809
+main_income_source_pct      507
+income_log                10215
+income_segment                3
+
+Descriptive summary:
+       region_code region_name  state          year  income_earners_count    median_age  total_income_million  median_income    mean_income  main_income_source_pct    income_log income_segment
+count        12558       12558  12558  12558.000000          1.255800e+04  12558.000000          12544.000000   12558.000000   12546.000000            12557.000000  12558.000000          12558
+unique        2527        2446      8           NaN                   NaN           NaN                   NaN            NaN            NaN                     NaN           NaN              3
+top              1    BALLARAT    NSW           NaN                   NaN           NaN                   NaN            NaN            NaN                     NaN           NaN            MID
+freq             5          15   3115           NaN                   NaN           NaN                   NaN            NaN            NaN                     NaN           NaN           6436
+mean           NaN         NaN    NaN   2018.006450          2.430332e+04     39.636964           1515.453691   50995.808250   60417.008608               76.498471     10.819947            NaN
+std            NaN         NaN    NaN      1.411973          1.530250e+05      3.532756           9725.773229    9912.984183   14191.629704                8.395468      0.203712            NaN
+min            NaN         NaN    NaN   2016.000000          3.000000e+00     21.000000              0.100000    5578.000000    6845.000000               28.100000      8.626765            NaN
+25%            NaN         NaN    NaN   2017.000000          2.877000e+03     37.000000            162.600000   44702.750000   50956.000000               71.400000     10.707813            NaN
+50%            NaN         NaN    NaN   2018.000000          5.513000e+03     40.000000            326.100000   50337.500000   58029.000000               77.500000     10.826525            NaN
+75%            NaN         NaN    NaN   2019.000000          9.645750e+03     42.000000            604.125000   56458.250000   67403.250000               82.300000     10.941274            NaN
+max            NaN         NaN    NaN   2020.000000          4.163688e+06     63.000000         287220.900000  146764.000000  289000.000000              100.000000     11.896588            NaN
+

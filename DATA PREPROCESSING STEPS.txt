@@ -1,0 +1,81 @@
+DATA PREPROCESSING STEPS
+
+1. DATA COLLECTION
+- Downloaded datasets from:
+  • Kaggle Melbourne Housing
+  • Rental dataset-kaggle
+  •  Australia Income dataset -kaggle
+
+
+--------------------------------------------------
+
+2. DATA CLEANING
+
+Property Data:
+- Standardised column names across all datasets
+- Converted prices to numeric
+- Converted dates to datetime format
+- Extracted year and month
+- Standardised suburb names
+- Removed rows with missing price or suburb
+- Merged NSW, Melbourne, and Perth datasets
+- Removed duplicates
+- Standardised property types (House, Apartment, etc.)
+
+Rental Data:
+- Cleaned rent values (removed symbols, converted to numeric)
+- Standardised property types
+- Removed missing values in key columns
+- Standardised suburb, state, postcode
+
+Income Data:
+- Converted all numeric fields to proper numeric format
+- Removed "Australia" aggregate rows
+- Assigned state using ABS region codes
+- Cleaned missing income values
+- Filtered useful years (2016–2022)
+
+
+--------------------------------------------------
+
+3. MERGING
+
+- Combined all property datasets into one master dataset
+- Maintained consistent schema across all sources
+- Ensured no unnecessary columns were included
+
+
+--------------------------------------------------
+
+4. FEATURE ENGINEERING
+
+Property:
+- price_log (log transformation of price)
+- price_segment (Low / Mid / High)
+
+Rental:
+- annual_rent (weekly * 52)
+- rent_segment (Low / Mid / High)
+
+Income:
+- income_log (log transformation)
+- income_segment (Low / Mid / High)
+
+
+--------------------------------------------------
+
+5. OUTPUT
+
+Final outputs saved in:
+→ data/processed/
+
+These datasets are:
+- Cleaned
+- Standardised
+- Ready for modeling and graph construction
+
+
+--------------------------------------------------
+
+
+:contentReference[oaicite:0]{index=0}

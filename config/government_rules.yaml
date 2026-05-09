@@ -1,0 +1,18 @@
+FHBG:
+  min_age: 18
+  min_deposit_percent: 5
+  max_deposit_percent: 20
+
+HELP_TO_BUY:
+  min_age: 18
+  min_deposit_percent: 2
+  max_income: 90000
+
+FHOG:
+  min_age: 18
+  requires_new_property: true
+
+STAMP_DUTY:
+  NSW: 800000
+  VIC: 600000
+  WA: 430000

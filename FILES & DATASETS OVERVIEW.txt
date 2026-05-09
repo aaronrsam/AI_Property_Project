@@ -1,0 +1,116 @@
+FILE OVERVIEW
+
+--------------------------------------------------
+PROJECT STRUCTURE
+--------------------------------------------------
+
+AI_Property_Project/
+│
+├── data/
+│   ├── raw/
+│   └── processed/
+│
+├── scripts/
+│
+├── notebooks/
+├── main.py
+
+
+--------------------------------------------------
+1. RAW DATA (data/raw/)
+--------------------------------------------------
+
+These are original datasets before any processing.
+
+- nsw_property_data.csv  
+  → Main NSW property sales dataset
+
+- nsw_property_archived_data.csv  
+  → Older NSW property records
+
+- Melbourne_housing.csv  
+  → Melbourne housing dataset (Kaggle)
+
+- Property Sales of Melbourne City.csv  
+  → Additional Melbourne sales data
+
+- all_perth_310121.csv  
+  → Perth property dataset
+
+- australian_rental_market.csv  
+  → Rental listings across Australia
+
+- Australian Income Data by Region Summarised 2011-2023.csv  
+  → Income data by region and year
+
+
+--------------------------------------------------
+2. CLEANED DATA (data/processed/)
+--------------------------------------------------
+
+- property_master_clean.csv  
+  → Combined property dataset (NSW + VIC + WA) after cleaning
+
+- rental_clean.csv  
+  → Cleaned rental dataset
+
+- income_clean.csv  
+  → Cleaned income dataset with state mapping
+
+
+--------------------------------------------------
+3. FEATURE DATASETS (data/processed/)
+--------------------------------------------------
+
+- property_features.csv  
+  → Property data with added features (log price, price segments)
+
+- rental_features.csv  
+  → Rental data with features (annual rent, rent segments)
+
+- income_features.csv  
+  → Income data with features (log income, income segments)
+
+
+--------------------------------------------------
+4. SCRIPT FILES (scripts/)
+--------------------------------------------------
+
+- check_files.py  
+  → Used to inspect raw datasets (columns, shape)
+
+- clean_property_data.py  
+  → Cleans and standardises all property datasets
+
+- merge_property_data.py  
+  → Merges all property datasets into one master dataset
+
+- verify_property_master.py  
+  → Used to verify merged property dataset
+
+- clean_rental_data.py  
+  → Cleans and standardises rental dataset
+
+- clean_income_data.py  
+  → Cleans and standardises income dataset
+
+- check_income_data.py  
+  → Used to explore income dataset structure
+
+- feature_engineering.py  
+  → Adds new features to all datasets for ML use
+
+
+--------------------------------------------------
+5. NOTE
+--------------------------------------------------
+
+- Raw → original untouched data  
+- Clean → structured and usable data  
+- Features → enhanced data for modeling  
+
+These datasets are used for:
+→ Knowledge Graph  
+→ Machine Learning models  
+→ Risk Analysis  
+→ AI Advisor system
