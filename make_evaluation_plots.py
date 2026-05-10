@@ -1,124 +1,85 @@
-import pandas as pd
-import numpy as np
-import joblib
+"""
+Generate model comparison plots from evaluation results.
+
+Reads evaluation/model_evaluation_results.csv and creates a grouped
+bar chart comparing RF, XGBoost, and LSTM on MAE, RMSE, and R².
+
+Usage:
+    python make_evaluation_plots.py
+"""
+
+import os
+import sys
+
 import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
 
-from sklearn.model_selection import train_test_split
-
-
-# =========================
-# LOAD DATA AND MODEL
-# =========================
-
-df = pd.read_csv("data/processed/property_features.csv")
-
-df = df.sample(n=100000, random_state=42)
-
-model = joblib.load("models/trained/best_price_model.pkl")
-model_features = joblib.load("models/trained/model_features.pkl")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+EVAL_DIR = os.path.join(BASE_DIR, "evaluation")
+RESULTS_PATH = os.path.join(EVAL_DIR, "model_evaluation_results.csv")
+OUTPUT_PATH = os.path.join(EVAL_DIR, "model_comparison.png")
 
 
-# =========================
-# PREPARE FEATURES
-# =========================
+def main() -> None:
+    if not os.path.exists(RESULTS_PATH):
+        print(f"ERROR: {RESULTS_PATH} not found.")
+        print("Run model training first: python -m property_advisor.modules.price_predictor")
+        sys.exit(1)
 
-features = [
-    "state",
-    "suburb",
-    "postcode",
-    "sold_year",
-    "sold_month_name",
-    "property_type"
-]
+    df = pd.read_csv(RESULTS_PATH)
+    print(f"Loaded {len(df)} model results from {RESULTS_PATH}")
+    print(df.to_string(index=False))
 
-target = "price"
+    models = df["model"].tolist()
+    n = len(models)
+    x = np.arange(n)
 
-X = df[features]
-y = df[target]
+    fig, axes = plt.subplots(1, 3, figsize=(15, 5))
+    fig.suptitle("Model Comparison — Property Price Prediction", fontsize=14, fontweight="bold")
 
-X = pd.get_dummies(X, drop_first=True)
+    colors = ["#2196F3", "#4CAF50", "#FF9800", "#9C27B0", "#F44336"]
 
-# Align columns with trained model
-X = X.reindex(columns=model_features, fill_value=0)
+    # MAE
+    ax = axes[0]
+    bars = ax.bar(x, df["MAE"], color=colors[:n], width=0.6)
+    ax.set_title("Mean Absolute Error (MAE)", fontsize=11)
+    ax.set_ylabel("MAE ($)")
+    ax.set_xticks(x)
+    ax.set_xticklabels(models, rotation=15, ha="right")
+    for bar, val in zip(bars, df["MAE"]):
+        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height(),
+                f"${val:,.0f}", ha="center", va="bottom", fontsize=9)
 
-_, X_test, _, y_test = train_test_split(
-    X,
-    y,
-    test_size=0.2,
-    random_state=42
-)
+    # RMSE
+    ax = axes[1]
+    bars = ax.bar(x, df["RMSE"], color=colors[:n], width=0.6)
+    ax.set_title("Root Mean Squared Error (RMSE)", fontsize=11)
+    ax.set_ylabel("RMSE ($)")
+    ax.set_xticks(x)
+    ax.set_xticklabels(models, rotation=15, ha="right")
+    for bar, val in zip(bars, df["RMSE"]):
+        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height(),
+                f"${val:,.0f}", ha="center", va="bottom", fontsize=9)
 
-preds = model.predict(X_test)
+    # R²
+    ax = axes[2]
+    bars = ax.bar(x, df["R2"], color=colors[:n], width=0.6)
+    ax.set_title("R² Score", fontsize=11)
+    ax.set_ylabel("R²")
+    ax.set_xticks(x)
+    ax.set_xticklabels(models, rotation=15, ha="right")
+    ax.set_ylim(0, 1.1)
+    for bar, val in zip(bars, df["R2"]):
+        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height(),
+                f"{val:.3f}", ha="center", va="bottom", fontsize=9)
 
-
-# =========================
-# GRAPH 1: ACTUAL VS PREDICTED
-# =========================
-
-plt.figure(figsize=(8, 6))
-plt.scatter(y_test, preds, alpha=0.3, s=10)
-
-min_price = min(y_test.min(), preds.min())
-max_price = max(y_test.max(), preds.max())
-
-plt.plot([min_price, max_price], [min_price, max_price], linestyle="--")
-
-plt.xlabel("Actual Price (AUD)")
-plt.ylabel("Predicted Price (AUD)")
-plt.title("Actual vs Predicted Property Prices")
-plt.tight_layout()
-plt.savefig("evaluation/actual_vs_predicted.png", dpi=300)
-plt.close()
-
-print("Saved: evaluation/actual_vs_predicted.png")
-
-
-# =========================
-# GRAPH 2: MODEL COMPARISON
-# =========================
-
-results_df = pd.read_csv("evaluation/model_evaluation_results.csv")
-
-plt.figure(figsize=(8, 6))
-plt.bar(results_df["Model"], results_df["RMSE"])
-plt.xlabel("Model")
-plt.ylabel("RMSE")
-plt.title("Model Comparison by RMSE")
-plt.tight_layout()
-plt.savefig("evaluation/model_comparison_rmse.png", dpi=300)
-plt.close()
-
-print("Saved: evaluation/model_comparison_rmse.png")
-
-
-# =========================
-# GRAPH 3: FEATURE IMPORTANCE
-# =========================
-
-if hasattr(model, "feature_importances_"):
-    importance_df = pd.DataFrame({
-        "Feature": model_features,
-        "Importance": model.feature_importances_
-    })
-
-    importance_df = importance_df.sort_values(
-        by="Importance",
-        ascending=False
-    ).head(15)
-
-    plt.figure(figsize=(10, 6))
-    plt.barh(importance_df["Feature"], importance_df["Importance"])
-    plt.xlabel("Importance")
-    plt.ylabel("Feature")
-    plt.title("Top 15 Feature Importances")
-    plt.gca().invert_yaxis()
     plt.tight_layout()
-    plt.savefig("evaluation/feature_importance.png", dpi=300)
+    os.makedirs(EVAL_DIR, exist_ok=True)
+    plt.savefig(OUTPUT_PATH, dpi=150, bbox_inches="tight")
+    print(f"\nChart saved to {OUTPUT_PATH}")
     plt.close()
 
-    importance_df.to_csv("evaluation/feature_importance.csv", index=False)
 
-    print("Saved: evaluation/feature_importance.png")
-    print("Saved: evaluation/feature_importance.csv")
-else:
-    print("Feature importance is not available for this model.")
+if __name__ == "__main__":
+    main()

@@ -1,5 +1,27 @@
+# Virtual Environment
 .venv/
+env/
+venv/
+
+# Cache
 __pycache__/
+*.pyc
 .pytest_cache/
-.DS_Store
+
+# Data and Models
 data/
+models/
+eda_outputs/
+evaluation/
+
+# Environment Variables
+.env
+
+# Logs
+*.log
+streamlit.log
+
+# IDEs / OS
+.DS_Store
+.vscode/
+.idea/

@@ -27,6 +27,24 @@ from .schemas import (
 
 from .knowledge_graph import PropertyKnowledgeGraph
 
+try:
+    from .price_predictor import (
+        train_all_models,
+        predict_price,
+        load_property_data,
+    )
+except ImportError:
+    pass
+
+try:
+    from .llm_advisor import (
+        get_advice,
+        chat_response,
+        build_results_context,
+    )
+except ImportError:
+    pass
+
 __all__ = [
     "State",
     "PropertyType",

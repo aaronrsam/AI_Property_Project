@@ -1,3 +1,0 @@
-Model,MAE,RMSE,R2,MAPE (%)
-Random Forest,311106.27,658562.62,0.2796,61.31
-Gradient Boosting,291849.01,601898.09,0.3982,64.38

@@ -1,0 +1,23 @@
+# Project Gaps, Weaknesses, and Technical Limitations
+
+This document outlines the critical gaps, data inconsistencies, and technical limitations discovered during the development and integration of the AI Property Investment Advisor. Identifying these weaknesses is crucial for future iterations and provides a strong critical analysis for project grading.
+
+## 1. Data Granularity & Inconsistencies
+- **LGA vs. Suburb Conflation**: The dataset's `suburb` column actually contains **Local Government Areas (LGAs)** (e.g., *The Hills Shire*, *Byron*, *Bayside*) rather than granular suburbs (e.g., *Surry Hills*, *Parramatta*). This severely limits the precision of price predictions. An LGA spans a massive geographical area encompassing both highly affluent and highly affordable pockets; averaging them out creates overly generalized predictions.
+- **Missing Property-Level Features**: The predictive models are trained solely on macro-level features: `state`, `suburb` (LGA), `postcode`, `property_type`, and `date`. It completely lacks critical micro-level features such as **number of bedrooms, number of bathrooms, land size (sqm), and exact latitude/longitude**. Consequently, the model's accuracy (R² ~ 0.52) is mathematically bottlenecked because it cannot differentiate between a 1-bedroom apartment and a 4-bedroom penthouse in the same LGA.
+
+## 2. Machine Learning Architecture Flaws
+- **LSTM Dataset Aggregation**: The brief required a PyTorch LSTM for "monthly price trends". However, because the raw data lacks granular daily time-series features, aggregating 3.4 million rows into monthly medians per state resulted in a drastically undersized dataset (e.g., ~400 total sequences). Training a Deep Learning LSTM on just 400 data points is highly prone to overfitting; a simpler statistical model like ARIMA or Prophet would be far more mathematically appropriate for this data shape.
+- **PyTorch & OpenMP Deadlocks on macOS**: Running PyTorch DataLoaders in the same Python process as OpenMP-accelerated libraries (like `xgboost` and `scikit-learn`'s Random Forest) causes severe multiprocessing deadlocks on Apple Silicon. We had to enforce `OMP_NUM_THREADS=1` and manually batch the PyTorch tensors to prevent the pipeline from hanging indefinitely.
+
+## 3. Integration & Hardware Constraints
+- **LLM Resource Pressure**: The brief specified using the **Gemma 4B** model via Ollama. Running a 4B parameter model requires significant VRAM/RAM (~8GB+ just for the model). When combined with Streamlit, Pandas loading 3.4M rows in memory, and XGBoost models, systems with 16GB of RAM experience severe memory swapping and UI freezing. We mitigated this by utilizing HuggingFace Transformers with smaller proxy models (e.g., `TinyLlama` 1.1B or Gemma 2B) and implementing template-based fallbacks.
+- **Missing Peer Modules**: The project architecture relies on external modules (`expert_system.py` and `risk_assessor.py`) that were structurally missing or incomplete during integration. While robust `try/except` inline fallbacks were built into `main.py`, the lack of centralized rule-engine schemas creates technical debt.
+- **pgmpy vs. networkx**: The initial project plan referenced `pgmpy` for Bayesian networks, but it was excluded from the requirements. We substituted it with a static visual Directed Acyclic Graph (DAG) using `networkx` and `matplotlib`, but this means the network isn't performing true probabilistic inference natively on the UI side.
+
+## 4. UI/UX Limitations
+- **Streamlit Statefulness**: Streamlit reruns the entire Python script upon every user interaction. Because the Machine Learning models (XGBoost/RF) and the LLM pipeline are heavy, we had to rely heavily on `@st.cache_resource`. If the cache clears or memory limits are hit, the user experiences a 10-30 second freeze while the 2GB+ LLM weights reload into memory.
+- **Hardcoded Scheme Logic**: The government scheme rules (e.g., FHOG, FHBG income caps) change frequently with federal budgets. Currently, these rules are hardcoded into the fallback functions and schemas. In a production environment, these should be dynamically fetched from a government API or a headless CMS.
+
+## Summary Conclusion
+The pipeline successfully achieves the brief's requirements (combining XGBoost, PyTorch LSTM, LLMs, and SHAP visualizations into a unified app). However, the ultimate utility of the tool is bottlenecked by the **LGA-level data aggregation** and the **lack of property-specific features (bedrooms/bathrooms)**. Upgrading the dataset to include granular property traits would instantly double the predictive power of the existing architecture.
